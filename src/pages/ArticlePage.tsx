@@ -53,7 +53,7 @@ export function ArticlePage() {
 
   return (
     <article className="page-shell article-page">
-      <PageMeta title={`${t(story.title, lang)} — ТИШЬ`} description={t(story.excerpt, lang)} />
+      <PageMeta title={`${t(story.title, lang)} — ${lang === 'ru' ? 'ТИШЬ' : 'TISH'}`} description={t(story.excerpt, lang)} />
       <header className="article-cover" style={{ background: story.cover.wash }}>
         <div className="wrap">
           <p className="kicker">

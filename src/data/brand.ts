@@ -37,9 +37,13 @@ export function formatPrice(value: number, lang: 'ru' | 'en'): string {
 }
 
 export function formatDate(value: string, lang: 'ru' | 'en'): string {
-  return new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', {
+  // Parse YYYY-MM-DD as a local date so the day never shifts with the time zone.
+  const [year, month, day] = value.split('-').map(Number)
+  const formatted = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-  }).format(new Date(value))
+  }).format(new Date(year, month - 1, day))
+  // ru-RU appends " г." — the design uses the bare year.
+  return formatted.replace(/\s*г\.$/, '')
 }

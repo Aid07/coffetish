@@ -1,6 +1,6 @@
 import type { Article } from '../types'
 
-export const articles: Article[] = [
+const articleList: Article[] = [
   {
     id: 'a1',
     slug: 'kak-vybrat-horoshiy-kofe',
@@ -224,6 +224,9 @@ export const articles: Article[] = [
     },
   },
 ]
+
+// Newest first: the journal page and the home page rely on this order.
+export const articles: Article[] = [...articleList].sort((a, b) => b.date.localeCompare(a.date))
 
 export function getArticleBySlug(slug: string): Article | undefined {
   return articles.find((item) => item.slug === slug)

@@ -13,7 +13,7 @@ export function AboutPage() {
         description={t(brand.philosophy, lang)}
       />
       <header className="wrap page-head">
-        <p className="kicker">ТИШЬ</p>
+        <p className="kicker">{lang === 'ru' ? 'ТИШЬ' : 'TISH'}</p>
         <h1 className="display">{copy.about.title}</h1>
         <p className="lead">{copy.about.lead}</p>
       </header>

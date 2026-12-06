@@ -15,7 +15,7 @@ export function LocationsPage() {
         description={copy.locationsPage.lead}
       />
       <header className="wrap page-head">
-        <p className="kicker">Москва</p>
+        <p className="kicker">{lang === 'ru' ? 'Москва' : 'Moscow'}</p>
         <h1 className="display">{copy.locationsPage.title}</h1>
         <p className="lead">{copy.locationsPage.lead}</p>
       </header>

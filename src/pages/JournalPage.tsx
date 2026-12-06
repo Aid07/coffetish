@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { PageMeta } from '../components/PageMeta'
 import { articles } from '../data/articles'
-import { t } from '../data/brand'
+import { formatDate, t } from '../data/brand'
 import { useLanguage } from '../hooks/useLanguage'
 import './JournalPage.css'
 
@@ -15,7 +15,7 @@ export function JournalPage() {
         description={copy.journal.lead}
       />
       <header className="wrap page-head">
-        <p className="kicker">Journal</p>
+        <p className="kicker">{lang === 'ru' ? 'Журнал' : 'Journal'}</p>
         <h1 className="display">{copy.journal.title}</h1>
         <p className="lead">{copy.journal.lead}</p>
       </header>
@@ -28,7 +28,7 @@ export function JournalPage() {
             style={{ background: article.cover.wash }}
           >
             <span>
-              {article.date} · {article.readMinutes} {copy.journal.minutes}
+              {formatDate(article.date, lang)} · {article.readMinutes} {copy.journal.minutes}
             </span>
             <h2 className="display">{t(article.title, lang)}</h2>
             <p>{t(article.excerpt, lang)}</p>

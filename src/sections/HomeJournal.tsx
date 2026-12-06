@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Reveal } from '../animations/Reveal'
 import { articles } from '../data/articles'
-import { t } from '../data/brand'
+import { formatDate, t } from '../data/brand'
 import { useLanguage } from '../hooks/useLanguage'
 
 export function HomeJournal() {
@@ -15,7 +15,7 @@ export function HomeJournal() {
       <div className="journal-split">
         <Reveal className="journal-featured">
           <article style={{ background: featured.cover.wash }}>
-            <p>{featured.date}</p>
+            <p>{formatDate(featured.date, lang)}</p>
             <h3 className="display">{t(featured.title, lang)}</h3>
             <p>{t(featured.excerpt, lang)}</p>
             <Link to={`/journal/${featured.slug}`} className="btn btn-primary">
@@ -27,7 +27,7 @@ export function HomeJournal() {
           {rest.map((article) => (
             <li key={article.id}>
               <Link to={`/journal/${article.slug}`}>
-                <span>{article.date}</span>
+                <span>{formatDate(article.date, lang)}</span>
                 <strong>{t(article.title, lang)}</strong>
               </Link>
             </li>

@@ -13,7 +13,7 @@ export function ReviewsPage() {
         description={copy.reviewsPage.lead}
       />
       <header className="wrap page-head">
-        <p className="kicker">ТИШЬ</p>
+        <p className="kicker">{lang === 'ru' ? 'ТИШЬ' : 'TISH'}</p>
         <h1 className="display">{copy.reviewsPage.title}</h1>
         <p className="lead">{copy.reviewsPage.lead}</p>
       </header>

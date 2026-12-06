@@ -28,7 +28,7 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <h2>ТИШЬ</h2>
+          <h2>{lang === 'ru' ? 'ТИШЬ' : 'TISH'}</h2>
           <Link to="/menu">{copy.nav.menu}</Link>
           <Link to="/about">{copy.nav.about}</Link>
           <Link to="/journal">{copy.nav.journal}</Link>

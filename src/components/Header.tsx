@@ -54,9 +54,12 @@ export function Header({ onSearch, onMenu, menuOpen }: HeaderProps) {
             <SearchIcon />
             {!isMobile && <span>{copy.nav.search}</span>}
           </button>
-          <button type="button" className="btn btn-primary header-order" onClick={() => openOrder()}>
-            {copy.nav.order}
-          </button>
+          {/* On mobile the sticky bottom bar already has the order button. */}
+          {!isMobile && (
+            <button type="button" className="btn btn-primary header-order" onClick={() => openOrder()}>
+              {copy.nav.order}
+            </button>
+          )}
           <div className="lang-toggle" role="group" aria-label={copy.a11y.lang}>
             <button
               type="button"

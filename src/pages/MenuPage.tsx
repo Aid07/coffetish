@@ -40,7 +40,7 @@ export function MenuPage() {
         }
       />
       <header className="wrap page-head">
-        <p className="kicker">ТИШЬ</p>
+        <p className="kicker">{lang === 'ru' ? 'ТИШЬ' : 'TISH'}</p>
         <h1 className="display">{copy.menu.title}</h1>
         <p className="lead">{copy.menu.lead}</p>
         <div className="filters" role="tablist" aria-label={copy.menu.title}>

@@ -24,7 +24,7 @@ export function ContactsPage() {
         description={copy.contacts.lead}
       />
       <header className="wrap page-head">
-        <p className="kicker">ТИШЬ</p>
+        <p className="kicker">{lang === 'ru' ? 'ТИШЬ' : 'TISH'}</p>
         <h1 className="display">{copy.contacts.title}</h1>
         <p className="lead">{copy.contacts.lead}</p>
       </header>

@@ -37,7 +37,7 @@ export function DrinkPage() {
   return (
     <article className="page-shell drink-page">
       <PageMeta
-        title={`${t(item.name, lang)} — ТИШЬ`}
+        title={`${t(item.name, lang)} — ${lang === 'ru' ? 'ТИШЬ' : 'TISH'}`}
         description={t(item.description, lang)}
       />
       <div className="wrap drink-layout">
